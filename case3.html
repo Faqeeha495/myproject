@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case 3 - The Silent Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="#casefile">CASE FILE</a>
+    <a href="#suspects">SUSPECTS</a>
+    <a href="#evidence">EVIDENCE</a>
+    <a href="#timeline">TIMELINE</a>
+    <a href="#accuse">ACCUSE</a>
+  </nav>
+
+  <div class="container">
+
+    <section id="casefile">
+      <span class="badge">CASE #003</span>
+      <h1>The Silent Gallery</h1>
+      <p>Victim: Prof. Alan Reed<br>Location: City Museum, Egyptian Wing<br>Time of death: 8:10 PM</p>
+      <h2>The incident</h2>
+      <p>After closing time, curator Prof. Alan Reed was found dead beside a broken stone statue in the Egyptian Wing. The alarm was switched off at 8:00 PM. Four people were still in the building.</p>
+      <p><b>Your objective:</b> find the killer, the motive and the method.</p>
+      <h2>Crime scene (click each object)</h2>
+      <details><summary>Statue</summary><p class="clue">A small stone statue lies broken beside the body. Its base is stained with blood.</p></details>
+      <details><summary>ID badge</summary><p class="clue">A staff badge on the floor reads: Alan Reed, ID 4417.</p></details>
+      <details><summary>Laptop</summary><p class="clue">Reed's laptop is open but locked with a 4-digit password.</p></details>
+      <details><summary>East door panel</summary><p class="clue">The east door records every badge swipe. See the evidence section.</p></details>
+      <details><summary>Torn paper</summary><p class="clue">A torn page titled "Secrets of the Nile Tombs". The data in it looks suspicious.</p></details>
+    </section>
+
+    <section id="suspects">
+      <h1>Suspects</h1>
+      <p>Click a suspect to read the interview.</p>
+      <details>
+        <summary>Rachel Moore - Assistant curator</summary>
+        <p>Motive: Reed refused to promote her.</p>
+        <p class="clue"><b>Interview:</b> "I was on a phone call in the office from 7:50 to 8:20."</p>
+      </details>
+      <details>
+        <summary>Tom Fischer - Security guard</summary>
+        <p>Motive: Reed had reported him for sleeping on duty.</p>
+        <p class="clue"><b>Interview:</b> "I was at the security desk the whole time, watching the cameras."</p>
+      </details>
+      <details>
+        <summary>Dr. Priya Nair - Historian</summary>
+        <p>Motive: Unknown.</p>
+        <p class="clue"><b>Interview:</b> "I left the museum at 7:30 PM. I was never in the Egyptian Wing."</p>
+      </details>
+      <details>
+        <summary>Lucas Grant - Art dealer</summary>
+        <p>Motive: Reed refused to sell him a rare artifact.</p>
+        <p class="clue"><b>Interview:</b> "I was in the gift shop until closing and left at 8:00 PM."</p>
+      </details>
+    </section>
+
+    <section id="evidence">
+      <h1>Evidence</h1>
+      <table>
+        <tr><th>Evidence</th><th>What it says</th></tr>
+        <tr><td>Phone records</td><td>Rachel's call lasted from 7:50 to 8:20 PM</td></tr>
+        <tr><td>Security camera</td><td>Tom was at his desk until 8:15 PM</td></tr>
+        <tr><td>Gift shop receipt</td><td>Lucas bought a postcard at 7:58 PM and left through the main gate at 8:00 PM</td></tr>
+        <tr><td>East door log</td><td class="alert">Badge P. Nair swiped in at 8:05 PM</td></tr>
+        <tr><td>Research paper</td><td class="alert">The torn paper was written by Priya Nair. Reed had found that its data was fake.</td></tr>
+      </table>
+
+      <h2>Reed's laptop</h2>
+      <p>The laptop is locked. Enter the 4-digit password.</p>
+      <input type="password" id="pw" maxlength="4" placeholder="****">
+      <button class="btn" onclick="checkPassword('4417')">UNLOCK</button>
+
+      <div id="granted" style="display:none">
+        <p class="ok">ACCESS GRANTED</p>
+        <p class="clue">An email draft to Priya Nair: "Pay me 10,000 dollars or I will report your fake research to the university."</p>
+      </div>
+      <div id="denied" style="display:none">
+        <p class="alert">ACCESS DENIED. Hint: look at the staff badge at the crime scene.</p>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h1>Timeline</h1>
+      <div class="timeline">
+        <div><b>7:30 PM</b><br>Priya says she left the museum.</div>
+        <div><b>7:50 PM</b><br>Rachel begins her phone call.</div>
+        <div><b>7:58 PM</b><br>Lucas buys a postcard.</div>
+        <div><b>8:00 PM</b><br>Alarm switched off. Lucas leaves.</div>
+        <div><b>8:05 PM</b><br>Badge P. Nair opens the east door.</div>
+        <div><b>8:10 PM</b><br>Reed is killed.</div>
+        <div><b>8:15 PM</b><br>Tom finds the body.</div>
+      </div>
+      <p>Question: who was in the Egyptian Wing at 8:10 PM?</p>
+    </section>
+
+    <section id="accuse">
+      <h1>Make your accusation</h1>
+      <h3>Who killed Prof. Alan Reed?</h3>
+      <p><input type="radio" name="suspect" value="Rachel"> Rachel Moore</p>
+      <p><input type="radio" name="suspect" value="Tom"> Tom Fischer</p>
+      <p><input type="radio" name="suspect" value="Priya"> Dr. Priya Nair</p>
+      <p><input type="radio" name="suspect" value="Lucas"> Lucas Grant</p>
+      <h3>Motive</h3>
+      <select id="motive"><option>Financial</option><option>Revenge</option><option>Jealousy</option><option>Blackmail</option></select>
+      <h3>Method</h3>
+      <select id="method"><option>Poison</option><option>Knife</option><option>Blunt object</option><option>Pushed from height</option></select>
+      <br><br>
+      <button class="btn" onclick="checkAccusation('Priya', 'Blackmail', 'Blunt object')">SUBMIT ACCUSATION</button>
+
+      <div id="pick" style="display:none">
+        <p class="alert">Choose a suspect first.</p>
+      </div>
+
+      <div id="result" style="display:none">
+        <div id="win" style="display:none">
+          <h2 class="ok">CASE SOLVED</h2>
+          <p>The killer was Dr. Priya Nair. She claimed she left at 7:30, but the east door log shows her badge at 8:05 PM. Reed had found her fake research and was blackmailing her for 10,000 dollars. She struck him with the stone statue.</p>
+        </div>
+        <div id="lose" style="display:none">
+          <h2 class="alert">CASE UNSOLVED</h2>
+          <p>Your accusation does not match the evidence. You overlooked an important contradiction.</p>
+        </div>
+        <h3>Detective score: <span id="score"></span>/100</h3>
+        <p id="review" style="display:none"><a class="btn" href="#evidence">Review evidence</a></p>
+        <a class="btn" href="index.html">Choose another case</a>
+      </div>
+    </section>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

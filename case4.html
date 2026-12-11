@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case 4 - The Last Train</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="#casefile">CASE FILE</a>
+    <a href="#suspects">SUSPECTS</a>
+    <a href="#evidence">EVIDENCE</a>
+    <a href="#timeline">TIMELINE</a>
+    <a href="#accuse">ACCUSE</a>
+  </nav>
+
+  <div class="container">
+
+    <section id="casefile">
+      <span class="badge">CASE #004</span>
+      <h1>The Last Train</h1>
+      <p>Victim: Marcus Webb<br>Location: Night Express, Compartment 7<br>Time of death: 1:15 AM</p>
+      <h2>The incident</h2>
+      <p>On the night train to the coast, passenger Marcus Webb was found stabbed in his locked compartment at 1:15 AM. The train made no stops after 11:15 PM, so the killer is still on board.</p>
+      <p><b>Your objective:</b> find the killer, the motive and the method.</p>
+      <h2>Crime scene (click each object)</h2>
+      <details><summary>Compartment door</summary><p class="clue">Locked from inside. A second door connects Compartment 7 to Compartment 5.</p></details>
+      <details><summary>Letter opener</summary><p class="clue">A silver letter opener from the dining car lies on the floor.</p></details>
+      <details><summary>Scarf</summary><p class="clue">A purple silk scarf is caught in the connecting door.</p></details>
+      <details><summary>Ticket</summary><p class="clue">Marcus's ticket says the train left its last station at 11:15 PM.</p></details>
+      <details><summary>Suitcase</summary><p class="clue">Marcus's suitcase is locked with a 4-digit code.</p></details>
+    </section>
+
+    <section id="suspects">
+      <h1>Suspects</h1>
+      <p>Click a suspect to read the interview.</p>
+      <details>
+        <summary>Isabel Moreno - Singer, Marcus's ex-fiancee</summary>
+        <p>Motive: Marcus was about to marry someone else.</p>
+        <p class="clue"><b>Interview:</b> "I was asleep in Compartment 5 all night."</p>
+      </details>
+      <details>
+        <summary>Gerald Pratt - Train conductor</summary>
+        <p>Motive: Marcus had complained about him to the company.</p>
+        <p class="clue"><b>Interview:</b> "I was walking through the carriages checking tickets."</p>
+      </details>
+      <details>
+        <summary>Hannah Cole - Journalist</summary>
+        <p>Motive: Marcus was threatening to sue her newspaper.</p>
+        <p class="clue"><b>Interview:</b> "I was interviewing Victor Lang in the dining car from 12:45 to 1:30."</p>
+      </details>
+      <details>
+        <summary>Victor Lang - Marcus's business partner</summary>
+        <p>Motive: Marcus wanted to end their partnership.</p>
+        <p class="clue"><b>Interview:</b> "I was in the dining car giving an interview to Hannah."</p>
+      </details>
+    </section>
+
+    <section id="evidence">
+      <h1>Evidence</h1>
+      <table>
+        <tr><th>Evidence</th><th>What it says</th></tr>
+        <tr><td>Audio recording</td><td>Time-stamped recording of Hannah and Victor talking from 12:45 to 1:30 AM</td></tr>
+        <tr><td>Driver's report</td><td>Gerald was in the front carriage with the driver from 12:50 to 1:20 AM</td></tr>
+        <tr><td>Scarf</td><td class="alert">The purple scarf belongs to Isabel Moreno</td></tr>
+        <tr><td>Attendant statement</td><td class="alert">Isabel's light was on at 1:00 AM. She was not asleep.</td></tr>
+        <tr><td>Dining car receipt</td><td class="alert">Isabel left the dining car at 11:30 PM. A letter opener was missing from her table.</td></tr>
+      </table>
+
+      <h2>Marcus's suitcase</h2>
+      <p>The suitcase is locked. Enter the 4-digit code.</p>
+      <input type="password" id="pw" maxlength="4" placeholder="****">
+      <button class="btn" onclick="checkPassword('1115')">UNLOCK</button>
+
+      <div id="granted" style="display:none">
+        <p class="ok">ACCESS GRANTED</p>
+        <p class="clue">A letter: "Isabel, it is over. I am marrying someone else on Saturday. Please stop writing to me."</p>
+      </div>
+      <div id="denied" style="display:none">
+        <p class="alert">ACCESS DENIED. Hint: the time the train left its last station. Check the ticket.</p>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h1>Timeline</h1>
+      <div class="timeline">
+        <div><b>11:15 PM</b><br>The train leaves its last station.</div>
+        <div><b>11:30 PM</b><br>Isabel leaves the dining car.</div>
+        <div><b>12:45 AM</b><br>Hannah's interview with Victor begins.</div>
+        <div><b>12:50 AM</b><br>Gerald is in the front carriage.</div>
+        <div><b>1:00 AM</b><br>Isabel's light is on (attendant).</div>
+        <div><b>1:15 AM</b><br>Marcus is found dead.</div>
+        <div><b>1:30 AM</b><br>The interview ends.</div>
+      </div>
+      <p>Question: who could reach Compartment 7 through the connecting door?</p>
+    </section>
+
+    <section id="accuse">
+      <h1>Make your accusation</h1>
+      <h3>Who killed Marcus Webb?</h3>
+      <p><input type="radio" name="suspect" value="Isabel"> Isabel Moreno</p>
+      <p><input type="radio" name="suspect" value="Gerald"> Gerald Pratt</p>
+      <p><input type="radio" name="suspect" value="Hannah"> Hannah Cole</p>
+      <p><input type="radio" name="suspect" value="Victor"> Victor Lang</p>
+      <h3>Motive</h3>
+      <select id="motive"><option>Financial</option><option>Revenge</option><option>Jealousy</option><option>Blackmail</option></select>
+      <h3>Method</h3>
+      <select id="method"><option>Poison</option><option>Knife</option><option>Blunt object</option><option>Pushed from height</option></select>
+      <br><br>
+      <button class="btn" onclick="checkAccusation('Isabel', 'Jealousy', 'Knife')">SUBMIT ACCUSATION</button>
+
+      <div id="pick" style="display:none">
+        <p class="alert">Choose a suspect first.</p>
+      </div>
+
+      <div id="result" style="display:none">
+        <div id="win" style="display:none">
+          <h2 class="ok">CASE SOLVED</h2>
+          <p>The killer was Isabel Moreno. She said she was asleep, but the attendant saw her light on at 1:00 AM. Her scarf was caught in the door connecting her compartment to Marcus's, and she took the letter opener from the dining car. Marcus's letter shows she acted out of jealousy.</p>
+        </div>
+        <div id="lose" style="display:none">
+          <h2 class="alert">CASE UNSOLVED</h2>
+          <p>Your accusation does not match the evidence. You overlooked an important contradiction.</p>
+        </div>
+        <h3>Detective score: <span id="score"></span>/100</h3>
+        <p id="review" style="display:none"><a class="btn" href="#evidence">Review evidence</a></p>
+        <a class="btn" href="index.html">Choose another case</a>
+      </div>
+    </section>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

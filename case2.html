@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case 2 - The Poisoned Banquet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="#casefile">CASE FILE</a>
+    <a href="#suspects">SUSPECTS</a>
+    <a href="#evidence">EVIDENCE</a>
+    <a href="#timeline">TIMELINE</a>
+    <a href="#accuse">ACCUSE</a>
+  </nav>
+
+  <div class="container">
+
+    <section id="casefile">
+      <span class="badge">CASE #002</span>
+      <h1>The Poisoned Banquet</h1>
+      <p>Victim: Victor Hale<br>Location: Hale Grand Restaurant<br>Time of death: 9:45 PM</p>
+      <h2>The incident</h2>
+      <p>At 9:45 PM, restaurant owner Victor Hale collapsed at his private table during the grand opening dinner. He had only drunk wine from his own private bottle. A doctor confirmed poison. Four people were close to that table.</p>
+      <p><b>Your objective:</b> find the killer, the motive and the method.</p>
+      <h2>Crime scene (click each object)</h2>
+      <details><summary>Wine bottle</summary><p class="clue">Victor's private bottle. The cork has a tiny puncture mark. Traces of poison inside.</p></details>
+      <details><summary>Glass</summary><p class="clue">Only Victor's fingerprints on the glass. It smells bitter.</p></details>
+      <details><summary>Cellar logbook</summary><p class="clue">Only Victor and the sommelier have cellar keys. There is a third entry at 8:50 PM signed H.C.</p></details>
+      <details><summary>Table card</summary><p class="clue">Table 1 was reserved for Victor alone.</p></details>
+      <details><summary>Briefcase</summary><p class="clue">Victor's briefcase, locked with a 4-digit code.</p></details>
+    </section>
+
+    <section id="suspects">
+      <h1>Suspects</h1>
+      <p>Click a suspect to read the interview.</p>
+      <details>
+        <summary>Laura Bennett - Head chef</summary>
+        <p>Motive: Victor planned to sell the restaurant and fire the kitchen staff.</p>
+        <p class="clue"><b>Interview:</b> "I was in the kitchen cooking all evening. I never went near the cellar."</p>
+      </details>
+      <details>
+        <summary>Oliver Hale - Victor's son</summary>
+        <p>Motive: He would inherit the restaurant.</p>
+        <p class="clue"><b>Interview:</b> "I was at the bar with friends until Victor collapsed."</p>
+      </details>
+      <details>
+        <summary>Nina Patel - Waitress</summary>
+        <p>Motive: Victor refused to pay her overtime.</p>
+        <p class="clue"><b>Interview:</b> "I only carried the bottle to the table. It was sealed when I picked it up."</p>
+      </details>
+      <details>
+        <summary>Dr. Henry Cole - Victor's business partner</summary>
+        <p>Motive: Unknown.</p>
+        <p class="clue"><b>Interview:</b> "I arrived at 9:00 PM and went straight to the table. I have not been near the cellar all week."</p>
+      </details>
+    </section>
+
+    <section id="evidence">
+      <h1>Evidence</h1>
+      <table>
+        <tr><th>Evidence</th><th>What it says</th></tr>
+        <tr><td>Kitchen camera</td><td>Laura was in the kitchen from 8:00 to 9:45 PM</td></tr>
+        <tr><td>Bar camera</td><td>Oliver stayed at the bar all evening</td></tr>
+        <tr><td>Cork</td><td>Puncture mark: poison was injected before the bottle was served</td></tr>
+        <tr><td>Cellar logbook</td><td class="alert">Entry at 8:50 PM signed H.C.</td></tr>
+        <tr><td>Entrance camera</td><td class="alert">Henry Cole arrived at 8:40 PM, not 9:00 PM</td></tr>
+      </table>
+
+      <h2>Victor's briefcase</h2>
+      <p>The briefcase is locked. Enter the 4-digit code.</p>
+      <input type="password" id="pw" maxlength="4" placeholder="****">
+      <button class="btn" onclick="checkPassword('0945')">UNLOCK</button>
+
+      <div id="granted" style="display:none">
+        <p class="ok">ACCESS GRANTED</p>
+        <p class="clue">A loan agreement: Dr. Henry Cole owes Victor 200,000 dollars, due this Friday. A note says: "Call in the loan."</p>
+      </div>
+      <div id="denied" style="display:none">
+        <p class="alert">ACCESS DENIED. Hint: the time Victor collapsed, without the colon.</p>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h1>Timeline</h1>
+      <div class="timeline">
+        <div><b>8:40 PM</b><br>Henry Cole enters the restaurant.</div>
+        <div><b>8:50 PM</b><br>Cellar logbook entry signed H.C.</div>
+        <div><b>9:00 PM</b><br>Henry says this is when he arrived.</div>
+        <div><b>9:10 PM</b><br>Nina takes the sealed bottle to Table 1.</div>
+        <div><b>9:15 PM</b><br>Victor's bottle is opened.</div>
+        <div><b>9:45 PM</b><br>Victor collapses.</div>
+      </div>
+      <p>Question: who had access to the bottle before it was served?</p>
+    </section>
+
+    <section id="accuse">
+      <h1>Make your accusation</h1>
+      <h3>Who killed Victor Hale?</h3>
+      <p><input type="radio" name="suspect" value="Laura"> Laura Bennett</p>
+      <p><input type="radio" name="suspect" value="Oliver"> Oliver Hale</p>
+      <p><input type="radio" name="suspect" value="Nina"> Nina Patel</p>
+      <p><input type="radio" name="suspect" value="Henry"> Dr. Henry Cole</p>
+      <h3>Motive</h3>
+      <select id="motive"><option>Financial</option><option>Revenge</option><option>Jealousy</option><option>Blackmail</option></select>
+      <h3>Method</h3>
+      <select id="method"><option>Poison</option><option>Knife</option><option>Blunt object</option><option>Pushed from height</option></select>
+      <br><br>
+      <button class="btn" onclick="checkAccusation('Henry', 'Financial', 'Poison')">SUBMIT ACCUSATION</button>
+
+      <div id="pick" style="display:none">
+        <p class="alert">Choose a suspect first.</p>
+      </div>
+
+      <div id="result" style="display:none">
+        <div id="win" style="display:none">
+          <h2 class="ok">CASE SOLVED</h2>
+          <p>The killer was Dr. Henry Cole. He lied about his arrival time. The entrance camera and the cellar log show he was in the cellar at 8:50 PM, where he injected poison through the cork. Victor was about to call in a 200,000 dollar loan, so the motive was financial.</p>
+        </div>
+        <div id="lose" style="display:none">
+          <h2 class="alert">CASE UNSOLVED</h2>
+          <p>Your accusation does not match the evidence. You overlooked an important contradiction.</p>
+        </div>
+        <h3>Detective score: <span id="score"></span>/100</h3>
+        <p id="review" style="display:none"><a class="btn" href="#evidence">Review evidence</a></p>
+        <a class="btn" href="index.html">Choose another case</a>
+      </div>
+    </section>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

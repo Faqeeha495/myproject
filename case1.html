@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case 1 - The Poisoned Chai at PUCIT Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="#casefile">CASE FILE</a>
+    <a href="#suspects">SUSPECTS</a>
+    <a href="#evidence">EVIDENCE</a>
+    <a href="#timeline">TIMELINE</a>
+    <a href="#accuse">ACCUSE</a>
+  </nav>
+
+  <div class="container">
+
+    <section id="casefile">
+      <span class="badge">CASE #001</span>
+      <h1>The Poisoned Chai at PUCIT Library</h1>
+      <p>Victim: Muhammad Akmal (Teaching Assistant)<br>Location: PUCIT Library, TA Cabin (Silent Zone)<br>Time of death: 4:27 PM</p>
+      <h2>The incident</h2>
+      <p>It was a quiet Thursday afternoon at PUCIT. In the Silent Zone of the library, Muhammad Akmal, the most feared viva-taker in the department, was found slumped over his laptop at 4:30 PM. He was in the middle of checking viva papers. His red pen was still in his hand and his chai cup was almost empty.</p>
+      <p>Nobody heard a thing, because it is the Silent Zone and the only sound allowed there is the sound of people pretending to study. Four people were in the library that afternoon. Everyone has a perfect alibi, a perfect smile and a perfect excuse. But one of them is lying, and he is not even good at it.</p>
+      <p><b>Your objective:</b> find the killer, the motive and the method. Do it before tomorrow's viva session, or Akmal's ghost will ask you about pointers.</p>
+      <p class="small"><i>This is a fictional comedy story made for a class project. No TA was harmed. He is alive and is currently grading this viva.</i></p>
+      <h2>Crime scene (click each object)</h2>
+      <details><summary>Smartwatch</summary><p class="clue">Akmal's smartwatch shows his last heartbeat at 4:27 PM, and then it stopped. Even the watch gave up on him.</p></details>
+      <details><summary>Chai cup</summary><p class="clue">A paper cup of chai, almost empty, labelled "Special - extra elaichi". It has two sets of fingerprints. A bitter smell hides under the strong elaichi.</p></details>
+      <details><summary>Phone</summary><p class="clue">The last message was received at 4:10 PM. The phone is locked with a 4-digit code.</p></details>
+      <details><summary>Sticky note</summary><p class="clue">A yellow note stuck on the laptop: "Tomorrow's viva session: announcing the truth about the Library Ghost. Bring popcorn."</p></details>
+      <details><summary>Laptop</summary><p class="clue">Open on a half-checked viva paper. The last red comment reads: "Student says a linked list is a list of links. -2 marks and a piece of my soul."</p></details>
+      <details><summary>Body</summary><p class="clue">Akmal is slumped over the desk. There are no wounds and no signs of a struggle. He looks like he fell asleep during his own viva.</p></details>
+    </section>
+
+    <section id="suspects">
+      <h1>Suspects</h1>
+      <p>Click a suspect to read the interview.</p>
+      <details>
+        <summary>Muzammil Iqbal - Akmal's best friend</summary>
+        <p>Motive: None. They have been best friends since first semester. They share one charger, one umbrella and one grudge against the canteen samosa.</p>
+        <p class="clue"><b>Interview:</b> "I was in the ground-floor washroom, and after that at the vending machine. I have not seen Akmal since morning. I am devastated. Does anyone have a tissue? No, I am not crying, it is just library dust."</p>
+      </details>
+      <details>
+        <summary>Hira Malik - Akmal's ex-girlfriend</summary>
+        <p>Motive: Akmal never returned her favourite hoodie, and he is still using her Spotify playlist called "Sad Songs 2023". He also left her on "seen" for three whole days.</p>
+        <p class="clue"><b>Interview:</b> "I came to the library only to collect my hoodie. I am not that dramatic. If I wanted revenge I would have posted a very long Instagram story, not committed a murder. Ask the gate guard when I came."</p>
+      </details>
+      <details>
+        <summary>Hamza Butt - Student of Akmal</summary>
+        <p>Motive: Akmal gave him 2 out of 20 in his viva. When asked "What is recursion?", Hamza answered "See recursion."</p>
+        <p class="clue"><b>Interview:</b> "I was in Lab 3 giving my retake viva with another TA the whole time. I was so scared that I answered every question with 'sir, I will check the notes.' Sir Akmal's viva is worse than any horror movie."</p>
+      </details>
+      <details>
+        <summary>Bilal Raza - Librarian</summary>
+        <p>Motive: Akmal returned "Introduction to Algorithms" 412 days late. The fine is Rs. 4,120 and Akmal kept saying "I will pay tomorrow." For 412 tomorrows.</p>
+        <p class="clue"><b>Interview:</b> "I was at the issue desk all afternoon, stamping books and shushing people. I cannot leave my desk or the whole library will start talking. Check the system if you do not believe me."</p>
+      </details>
+    </section>
+
+    <section id="evidence">
+      <h1>Evidence</h1>
+      <table>
+        <tr><th>Evidence</th><th>What it says</th></tr>
+        <tr><td>Smartwatch</td><td>Last heartbeat recorded at 4:27 PM</td></tr>
+        <tr><td>Chai cup</td><td class="alert">Fingerprints of Akmal and one other person. Poison found in what was left of the chai.</td></tr>
+        <tr><td>Canteen receipt</td><td class="alert">One "Special Chai" bought at 4:05 PM, paid by Muzammil Iqbal</td></tr>
+        <tr><td>Library corridor camera</td><td class="alert">Muzammil walks towards the TA Cabin at 4:12 PM carrying a cup. He walks away at 4:20 PM with empty hands.</td></tr>
+        <tr><td>Gate log</td><td>Hira Malik entered the library at 4:40 PM, after the death</td></tr>
+        <tr><td>Lab 3 log</td><td>Hamza Butt was in a retake viva from 4:00 to 4:35 PM</td></tr>
+        <tr><td>Issue desk system</td><td>Bilal issued books continuously from 4:00 to 4:30 PM</td></tr>
+      </table>
+
+      <h2>Victim's phone</h2>
+      <p>The phone is locked. Enter the 4-digit password.</p>
+      <input type="password" id="pw" maxlength="4" placeholder="****">
+      <button class="btn" onclick="checkPassword('1627')">UNLOCK</button>
+
+      <div id="granted" style="display:none">
+        <p class="ok">ACCESS GRANTED</p>
+        <p class="clue">Message received at 4:10 PM from M.I.: "Bro, chai is on me today. Drink it before it gets cold."</p>
+        <p class="clue">Unsent draft to M.I.: "Bro, I know you are the Library Ghost behind those teacher memes. I will announce it at tomorrow's viva session. Sorry. Chai later?"</p>
+      </div>
+      <div id="denied" style="display:none">
+        <p class="alert">ACCESS DENIED. Hint: look at the smartwatch. Write the time as 24-hour time, no colon.</p>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h1>Timeline</h1>
+      <div class="timeline">
+        <div><b>4:00 PM</b><br>Hamza starts his retake viva in Lab 3. Bilal starts stamping books at the issue desk.</div>
+        <div><b>4:05 PM</b><br>One "Special Chai" is bought at the canteen and paid by Muzammil Iqbal.</div>
+        <div><b>4:10 PM</b><br>Akmal receives a message: "Chai is on me today."</div>
+        <div><b>4:12 PM</b><br>Muzammil is seen walking towards the TA Cabin with a cup.</div>
+        <div><b>4:20 PM</b><br>Muzammil leaves the corridor with empty hands.</div>
+        <div><b>4:27 PM</b><br>Akmal's smartwatch records his last heartbeat.</div>
+        <div><b>4:30 PM</b><br>A junior student finds Akmal and screams, quietly, because it is the Silent Zone.</div>
+        <div><b>4:40 PM</b><br>Hira enters the library to collect her hoodie.</div>
+      </div>
+      <p>Question: who gave Akmal his last cup of chai?</p>
+    </section>
+
+    <section id="accuse">
+      <h1>Make your accusation</h1>
+      <h3>Who killed Muhammad Akmal?</h3>
+      <p><input type="radio" name="suspect" value="Muzammil"> Muzammil Iqbal</p>
+      <p><input type="radio" name="suspect" value="Hira"> Hira Malik</p>
+      <p><input type="radio" name="suspect" value="Hamza"> Hamza Butt</p>
+      <p><input type="radio" name="suspect" value="Bilal"> Bilal Raza</p>
+      <h3>Motive</h3>
+      <select id="motive"><option>Unpaid canteen debt</option><option>Secret identity exposure</option><option>Revenge for a low viva score</option><option>Jealousy over a hoodie</option></select>
+      <h3>Method</h3>
+      <select id="method"><option>Thrown textbook</option><option>Poison</option><option>Strangled with a laptop charger</option><option>Pushed down the library stairs</option></select>
+      <br><br>
+      <button class="btn" onclick="checkAccusation('Muzammil', 'Secret identity exposure', 'Poison')">SUBMIT ACCUSATION</button>
+
+      <div id="pick" style="display:none">
+        <p class="alert">Choose a suspect first.</p>
+      </div>
+
+      <div id="result" style="display:none">
+        <div id="win" style="display:none">
+          <h2 class="ok">CASE SOLVED</h2>
+          <p>The killer was Muzammil Iqbal, Akmal's best friend. He swore he had not seen Akmal since morning, but the canteen receipt, the corridor camera and his fingerprints on the chai cup say otherwise. He bought a special chai, added the poison and delivered it with a message saying "chai is on me." For the poison, he chose a strong elaichi chai so that nobody would taste anything suspicious.</p>
+          <p>The motive was a secret identity. Muzammil was the anonymous "Library Ghost" who posted memes about teachers all over PUCIT. Akmal found out and wrote a draft saying he would reveal it at tomorrow's viva session. Muzammil could survive a poor CGPA, but not the whole department finding out that he was the Ghost.</p>
+          <p><b>Moral of the story:</b> never accept free chai from a friend who owes you a charger.</p>
+        </div>
+        <div id="lose" style="display:none">
+          <h2 class="alert">CASE UNSOLVED</h2>
+          <p>Your accusation does not match the evidence. Even Hamza's linked list answer was closer to the truth. Look carefully at who bought the chai and who carried it.</p>
+        </div>
+        <h3>Detective score: <span id="score"></span>/100</h3>
+        <p id="review" style="display:none"><a class="btn" href="#evidence">Review evidence</a></p>
+        <a class="btn" href="index.html">Choose another case</a>
+      </div>
+    </section>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

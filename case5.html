@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case 5 - The Last Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="#casefile">CASE FILE</a>
+    <a href="#suspects">SUSPECTS</a>
+    <a href="#evidence">EVIDENCE</a>
+    <a href="#timeline">TIMELINE</a>
+    <a href="#accuse">ACCUSE</a>
+  </nav>
+
+  <div class="container">
+
+    <section id="casefile">
+      <span class="badge">CASE #005</span>
+      <h1>The Last Login</h1>
+      <p>Victim: Ethan Brooks<br>Location: NovaTech Office, 14th Floor<br>Time of death: 10:40 PM</p>
+      <h2>The incident</h2>
+      <p>CEO Ethan Brooks fell from the 14th-floor balcony of NovaTech at 10:40 PM. The railing is too high for an accidental fall. Four people were working late that night.</p>
+      <p><b>Your objective:</b> find the killer, the motive and the method.</p>
+      <h2>Crime scene (click each object)</h2>
+      <details><summary>Balcony</summary><p class="clue">The railing is waist-high. There are scuff marks on the floor, as if someone struggled.</p></details>
+      <details><summary>Wall plaque</summary><p class="clue">NovaTech Inc. Founded 2019.</p></details>
+      <details><summary>Laptop</summary><p class="clue">Ethan's laptop is on the desk, protected by a 4-digit password.</p></details>
+      <details><summary>Coffee cups</summary><p class="clue">Two coffee cups on the desk. Someone sat and talked with Ethan.</p></details>
+      <details><summary>Sticky note</summary><p class="clue">A note on the desk: "Meeting with O. at 10:30."</p></details>
+    </section>
+
+    <section id="suspects">
+      <h1>Suspects</h1>
+      <p>Click a suspect to read the interview.</p>
+      <details>
+        <summary>Maya Singh - CFO</summary>
+        <p>Motive: Ethan wanted to audit the company accounts.</p>
+        <p class="clue"><b>Interview:</b> "I was on a video call with an investor from 10:20 to 10:50."</p>
+      </details>
+      <details>
+        <summary>Kevin Doyle - IT administrator</summary>
+        <p>Motive: Ethan refused his request for a raise.</p>
+        <p class="clue"><b>Interview:</b> "I was working from home that night."</p>
+      </details>
+      <details>
+        <summary>Olivia Grant - Junior developer</summary>
+        <p>Motive: Unknown.</p>
+        <p class="clue"><b>Interview:</b> "I went home at 9:00 PM and never came back."</p>
+      </details>
+      <details>
+        <summary>Daniel Park - Investor</summary>
+        <p>Motive: Ethan was losing his money.</p>
+        <p class="clue"><b>Interview:</b> "I left the building at 10:15 PM and went to my hotel."</p>
+      </details>
+    </section>
+
+    <section id="evidence">
+      <h1>Evidence</h1>
+      <table>
+        <tr><th>Evidence</th><th>What it says</th></tr>
+        <tr><td>Video call record</td><td>Maya's call ran from 10:20 to 10:50 PM with her camera on</td></tr>
+        <tr><td>Server log</td><td>Kevin logged in remotely from his home network from 10:30 to 11:00 PM</td></tr>
+        <tr><td>Lobby camera</td><td>Daniel walked out of the front door at 10:15 PM</td></tr>
+        <tr><td>Door badge log</td><td class="alert">Olivia's badge opened the 14th-floor door at 10:32 PM</td></tr>
+        <tr><td>Software records</td><td class="alert">The main NovaTech app was written by Olivia Grant, but the patent lists only Ethan Brooks</td></tr>
+      </table>
+
+      <h2>Ethan's laptop</h2>
+      <p>The laptop is locked. Enter the 4-digit password.</p>
+      <input type="password" id="pw" maxlength="4" placeholder="****">
+      <button class="btn" onclick="checkPassword('2019')">UNLOCK</button>
+
+      <div id="granted" style="display:none">
+        <p class="ok">ACCESS GRANTED</p>
+        <p class="clue">A draft email to Olivia: "Your code is mine now. The patent has my name only. Do not contact me again."</p>
+      </div>
+      <div id="denied" style="display:none">
+        <p class="alert">ACCESS DENIED. Hint: check the wall plaque in the office.</p>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h1>Timeline</h1>
+      <div class="timeline">
+        <div><b>9:00 PM</b><br>Olivia says she went home.</div>
+        <div><b>10:15 PM</b><br>Daniel leaves the building.</div>
+        <div><b>10:20 PM</b><br>Maya's video call begins.</div>
+        <div><b>10:30 PM</b><br>Kevin logs in from home. Ethan's meeting with O. is due.</div>
+        <div><b>10:32 PM</b><br>Olivia's badge opens the 14th-floor door.</div>
+        <div><b>10:40 PM</b><br>Ethan falls from the balcony.</div>
+        <div><b>10:50 PM</b><br>Maya's call ends.</div>
+      </div>
+      <p>Question: who was on the 14th floor at 10:40 PM?</p>
+    </section>
+
+    <section id="accuse">
+      <h1>Make your accusation</h1>
+      <h3>Who killed Ethan Brooks?</h3>
+      <p><input type="radio" name="suspect" value="Maya"> Maya Singh</p>
+      <p><input type="radio" name="suspect" value="Kevin"> Kevin Doyle</p>
+      <p><input type="radio" name="suspect" value="Olivia"> Olivia Grant</p>
+      <p><input type="radio" name="suspect" value="Daniel"> Daniel Park</p>
+      <h3>Motive</h3>
+      <select id="motive"><option>Financial</option><option>Revenge</option><option>Jealousy</option><option>Blackmail</option></select>
+      <h3>Method</h3>
+      <select id="method"><option>Poison</option><option>Knife</option><option>Blunt object</option><option>Pushed from height</option></select>
+      <br><br>
+      <button class="btn" onclick="checkAccusation('Olivia', 'Revenge', 'Pushed from height')">SUBMIT ACCUSATION</button>
+
+      <div id="pick" style="display:none">
+        <p class="alert">Choose a suspect first.</p>
+      </div>
+
+      <div id="result" style="display:none">
+        <div id="win" style="display:none">
+          <h2 class="ok">CASE SOLVED</h2>
+          <p>The killer was Olivia Grant. She said she went home at 9:00 PM, but her badge opened the 14th-floor door at 10:32 PM, just before the meeting with O. Ethan had stolen credit and the patent for her app. She pushed him from the balcony out of revenge.</p>
+        </div>
+        <div id="lose" style="display:none">
+          <h2 class="alert">CASE UNSOLVED</h2>
+          <p>Your accusation does not match the evidence. You overlooked an important contradiction.</p>
+        </div>
+        <h3>Detective score: <span id="score"></span>/100</h3>
+        <p id="review" style="display:none"><a class="btn" href="#evidence">Review evidence</a></p>
+        <a class="btn" href="index.html">Choose another case</a>
+      </div>
+    </section>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
